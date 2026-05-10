@@ -1,0 +1,756 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tensura Fantasy Glass UI Design System</title>
+
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <style>
+    :root{
+      --bg-deep: #050B18;
+      --bg-main: #0B1736;
+      --bg-soft: #163A72;
+
+      --blue-main: #2D67C7;
+      --blue-soft: #5EA8FF;
+      --cyan: #8FDFFF;
+
+      --glass: rgba(255,255,255,0.07);
+      --glass-border: rgba(255,255,255,0.12);
+
+      --text-soft: rgba(255,255,255,0.72);
+    }
+
+    *{
+      box-sizing:border-box;
+    }
+
+    html{
+      scroll-behavior:smooth;
+    }
+
+    body{
+      margin:0;
+      overflow-x:hidden;
+      font-family: Inter, system-ui, sans-serif;
+      color:white;
+
+      background:
+        radial-gradient(circle at top, rgba(70,140,255,0.25), transparent 35%),
+        radial-gradient(circle at bottom right, rgba(90,180,255,0.15), transparent 25%),
+        linear-gradient(
+          180deg,
+          #163A72 0%,
+          #0B1736 35%,
+          #081224 65%,
+          #050B18 100%
+        );
+    }
+
+    .bg-orb{
+      position:absolute;
+      border-radius:999px;
+      filter:blur(120px);
+      opacity:.35;
+      pointer-events:none;
+    }
+
+    .glass{
+      background:rgba(255,255,255,0.06);
+      backdrop-filter: blur(22px);
+      -webkit-backdrop-filter: blur(22px);
+
+      border:1px solid rgba(255,255,255,0.10);
+
+      box-shadow:
+        0 10px 40px rgba(0,0,0,0.20),
+        inset 0 0 20px rgba(255,255,255,0.03),
+        0 0 40px rgba(120,180,255,0.06);
+    }
+
+    .soft-panel{
+      background:linear-gradient(
+        180deg,
+        rgba(255,255,255,0.08),
+        rgba(255,255,255,0.04)
+      );
+    }
+
+    .glow{
+      box-shadow:
+        0 0 20px rgba(140,200,255,0.20),
+        0 0 60px rgba(90,160,255,0.12);
+    }
+
+    .card-hover{
+      transition:all .35s ease;
+    }
+
+    .card-hover:hover{
+      transform:translateY(-6px);
+      box-shadow:
+        0 0 25px rgba(140,200,255,0.22),
+        0 20px 50px rgba(0,0,0,0.25);
+    }
+
+    .section-title{
+      font-size:42px;
+      font-weight:800;
+      letter-spacing:1px;
+      margin-bottom:24px;
+    }
+
+    .subtitle{
+      color:var(--text-soft);
+      line-height:1.9;
+    }
+
+    .ui-pill{
+      border-radius:999px;
+      padding:10px 20px;
+
+      background:rgba(255,255,255,0.08);
+      border:1px solid rgba(255,255,255,0.12);
+
+      backdrop-filter: blur(14px);
+    }
+
+    .color-box{
+      height:100px;
+      border-radius:22px;
+      border:1px solid rgba(255,255,255,0.08);
+    }
+
+    .tag{
+      border-radius:999px;
+      background:rgba(255,255,255,0.08);
+      border:1px solid rgba(255,255,255,0.10);
+      padding:6px 14px;
+      font-size:13px;
+      color:rgba(255,255,255,0.80);
+    }
+
+    .floating{
+      animation:floating 6s ease-in-out infinite;
+    }
+
+    @keyframes floating{
+      0%{
+        transform:translateY(0px);
+      }
+      50%{
+        transform:translateY(-10px);
+      }
+      100%{
+        transform:translateY(0px);
+      }
+    }
+
+    .scroll-gallery{
+      display:flex;
+      gap:24px;
+      overflow-x:auto;
+      scroll-snap-type:x mandatory;
+      padding-bottom:10px;
+    }
+
+    .scroll-gallery::-webkit-scrollbar{
+      height:8px;
+    }
+
+    .scroll-gallery::-webkit-scrollbar-thumb{
+      background:rgba(255,255,255,0.14);
+      border-radius:999px;
+    }
+
+    .gallery-img{
+      scroll-snap-align:center;
+      width:900px;
+      flex-shrink:0;
+      border-radius:32px;
+      border:1px solid rgba(255,255,255,0.10);
+      overflow:hidden;
+    }
+
+    .gallery-img img{
+      width:100%;
+      display:block;
+    }
+
+    .blue-divider{
+      height:1px;
+      background:linear-gradient(
+        90deg,
+        transparent,
+        rgba(140,200,255,0.5),
+        transparent
+      );
+    }
+
+    .mini-grid{
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(240px,1fr));
+      gap:20px;
+    }
+
+    .danger{
+      border:1px solid rgba(255,120,120,0.15);
+    }
+
+    .good{
+      border:1px solid rgba(120,220,255,0.14);
+    }
+
+    .bg-image{
+      position:absolute;
+      inset:0;
+      z-index:-1;
+      opacity:.12;
+      background-image:url('https://uploads.onecompiler.io/44nshg8tp/44nshgdca/content2.png');
+      background-size:cover;
+      background-position:center;
+      filter:blur(4px);
+    }
+
+  </style>
+</head>
+
+<body>
+
+  <div class="bg-image"></div>
+
+  <div class="bg-orb w-[450px] h-[450px] bg-blue-400 top-[-100px] left-[-100px]"></div>
+  <div class="bg-orb w-[500px] h-[500px] bg-cyan-300 bottom-[-150px] right-[-120px]"></div>
+
+  <main class="relative z-10 max-w-7xl mx-auto px-6 lg:px-10 py-16">
+
+    <!-- HERO -->
+
+    <section class="text-center mb-28">
+
+      <div class="inline-flex ui-pill mb-8">
+        Living Fantasy Glassmorphism
+      </div>
+
+      <h1 class="text-5xl lg:text-7xl font-black tracking-wide mb-8">
+        TENSURA UI DESIGN SYSTEM
+      </h1>
+
+      <p class="subtitle max-w-4xl mx-auto text-lg">
+        ระบบ UI/UX สำหรับ Roblox Anime Fantasy RPG
+        ที่เน้น Fantasy Blue Atmosphere, Soft Glass UI,
+        Living World Background และ Magical Premium Feeling
+        โดยอ้างอิงจาก mood ของ Tensura + Genshin style
+        ในเวอร์ชันที่นุ่ม สบายตา และ modern มากขึ้น
+      </p>
+
+      <div class="flex flex-wrap justify-center gap-4 mt-10">
+        <div class="tag">Fantasy Blue</div>
+        <div class="tag">Glassmorphism</div>
+        <div class="tag">Soft Glow</div>
+        <div class="tag">Living Background</div>
+        <div class="tag">Premium Roblox UI</div>
+      </div>
+
+    </section>
+
+    <!-- SHOWCASE -->
+
+    <section class="mb-32">
+
+      <div class="flex items-end justify-between mb-8 flex-wrap gap-4">
+        <div>
+          <h2 class="section-title">
+            UI Showcase
+          </h2>
+
+          <p class="subtitle">
+            Theme หลักที่ใช้กับทุกระบบของเกม
+          </p>
+        </div>
+
+        <div class="tag">
+          Scroll Horizontal →
+        </div>
+      </div>
+
+      <div class="scroll-gallery">
+
+        <div class="gallery-img glass glow">
+          <img
+            src="https://uploads.onecompiler.io/44nshg8tp/44nshgdca/content.png"
+          />
+        </div>
+
+        <div class="gallery-img glass glow">
+          <img
+            src="https://uploads.onecompiler.io/44nshg8tp/44nshgdca/content2.png"
+          />
+        </div>
+
+      </div>
+
+    </section>
+
+    <!-- VISUAL DIRECTION -->
+
+    <section class="mb-28 grid lg:grid-cols-2 gap-14 items-center">
+
+      <div>
+
+        <h2 class="section-title">
+          Visual Direction
+        </h2>
+
+        <div class="space-y-6 subtitle text-lg">
+
+          <p>
+            Theme นี้จะใช้ “ฟ้าน้ำเงินแบบ fantasy”
+            เป็นแกนหลักทั้งหมด
+            โดยจะไม่ใช้ neon cyber หรือ sci-fi
+            แต่จะเน้น magical calm atmosphere
+          </p>
+
+          <p>
+            UI ทุก panel ต้องดูเหมือนเป็น “ส่วนหนึ่งของโลก”
+            ไม่ใช่หน้าต่างแข็ง ๆ ที่แปะทับบนเกม
+          </p>
+
+          <p>
+            แนวนี้เหมาะทั้งเด็กและผู้ใหญ่
+            เพราะดู clean, premium และสบายตา
+          </p>
+
+        </div>
+
+      </div>
+
+      <div class="glass rounded-[40px] p-5 glow floating">
+        <img
+          src="https://uploads.onecompiler.io/44nshg8tp/44nshgdca/content2.png"
+          class="rounded-[28px]"
+        />
+      </div>
+
+    </section>
+
+    <!-- MAIN STYLE -->
+
+    <section class="mb-32">
+
+      <h2 class="section-title">
+        Main Theme Rules
+      </h2>
+
+      <div class="mini-grid">
+
+        <div class="glass rounded-[30px] p-8 card-hover">
+          <h3 class="text-2xl font-semibold mb-4">
+            Soft Deep Blue
+          </h3>
+
+          <p class="subtitle">
+            ทุกระบบต้องใช้ฟ้าน้ำเงินเข้มแบบ layered gradient
+            เพื่อสร้าง depth และ fantasy atmosphere
+          </p>
+        </div>
+
+        <div class="glass rounded-[30px] p-8 card-hover">
+          <h3 class="text-2xl font-semibold mb-4">
+            Frosted Glass
+          </h3>
+
+          <p class="subtitle">
+            ทุก panel ใช้ blur + transparency
+            เพื่อให้ background ยังมองเห็นอยู่เสมอ
+          </p>
+        </div>
+
+        <div class="glass rounded-[30px] p-8 card-hover">
+          <h3 class="text-2xl font-semibold mb-4">
+            Calm Glow
+          </h3>
+
+          <p class="subtitle">
+            glow ต้องนุ่มและกระจาย
+            หลีกเลี่ยง neon แรง ๆ
+          </p>
+        </div>
+
+        <div class="glass rounded-[30px] p-8 card-hover">
+          <h3 class="text-2xl font-semibold mb-4">
+            Living World
+          </h3>
+
+          <p class="subtitle">
+            background ต้องมีท้องฟ้า เมือง เมฆ แสง
+            และ atmosphere ที่ดูมีชีวิต
+          </p>
+        </div>
+
+        <div class="glass rounded-[30px] p-8 card-hover">
+          <h3 class="text-2xl font-semibold mb-4">
+            Rounded UI
+          </h3>
+
+          <p class="subtitle">
+            ใช้มุมโค้ง วงกลม pill shape
+            และหลีกเลี่ยงเหลี่ยมแข็ง
+          </p>
+        </div>
+
+        <div class="glass rounded-[30px] p-8 card-hover">
+          <h3 class="text-2xl font-semibold mb-4">
+            Mobile Friendly
+          </h3>
+
+          <p class="subtitle">
+            ปุ่มใหญ่ อ่านง่าย spacing เยอะ
+            รองรับทั้งมือถือและ PC
+          </p>
+        </div>
+
+      </div>
+
+    </section>
+
+    <!-- COLOR SYSTEM -->
+
+    <section class="mb-32">
+
+      <h2 class="section-title">
+        Official Color System
+      </h2>
+
+      <div class="space-y-16">
+
+        <!-- MAIN COLORS -->
+
+        <div>
+
+          <h3 class="text-3xl font-bold mb-8">
+            Core Atmosphere Colors
+          </h3>
+
+          <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-5">
+
+            <div class="glass rounded-[28px] p-4">
+              <div class="color-box" style="background:#050B18"></div>
+              <div class="mt-4">
+                <h4 class="font-bold">#050B18</h4>
+                <p class="subtitle text-sm">Abyss Navy</p>
+              </div>
+            </div>
+
+            <div class="glass rounded-[28px] p-4">
+              <div class="color-box" style="background:#0B1736"></div>
+              <div class="mt-4">
+                <h4 class="font-bold">#0B1736</h4>
+                <p class="subtitle text-sm">Deep Ocean</p>
+              </div>
+            </div>
+
+            <div class="glass rounded-[28px] p-4">
+              <div class="color-box" style="background:#163A72"></div>
+              <div class="mt-4">
+                <h4 class="font-bold">#163A72</h4>
+                <p class="subtitle text-sm">Royal Blue</p>
+              </div>
+            </div>
+
+            <div class="glass rounded-[28px] p-4">
+              <div class="color-box" style="background:#2D67C7"></div>
+              <div class="mt-4">
+                <h4 class="font-bold">#2D67C7</h4>
+                <p class="subtitle text-sm">Fantasy Blue</p>
+              </div>
+            </div>
+
+            <div class="glass rounded-[28px] p-4">
+              <div class="color-box" style="background:#5EA8FF"></div>
+              <div class="mt-4">
+                <h4 class="font-bold">#5EA8FF</h4>
+                <p class="subtitle text-sm">Sky Aura</p>
+              </div>
+            </div>
+
+            <div class="glass rounded-[28px] p-4">
+              <div class="color-box" style="background:#AEE6FF"></div>
+              <div class="mt-4">
+                <h4 class="font-bold text-black">#AEE6FF</h4>
+                <p class="text-black/60 text-sm">Mist Cyan</p>
+              </div>
+            </div>
+
+          </div>
+
+        </div>
+
+        <!-- ELEMENT -->
+
+        <div>
+
+          <h3 class="text-3xl font-bold mb-8">
+            Element Colors
+          </h3>
+
+          <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-5">
+
+            <div class="glass rounded-[28px] p-4">
+              <div class="color-box" style="background:#67CFFF"></div>
+              <div class="mt-4 font-semibold">Water</div>
+            </div>
+
+            <div class="glass rounded-[28px] p-4">
+              <div class="color-box" style="background:#FF7A7A"></div>
+              <div class="mt-4 font-semibold">Fire</div>
+            </div>
+
+            <div class="glass rounded-[28px] p-4">
+              <div class="color-box" style="background:#9BFFBE"></div>
+              <div class="mt-4 font-semibold text-black">Wind</div>
+            </div>
+
+            <div class="glass rounded-[28px] p-4">
+              <div class="color-box" style="background:#D6B77A"></div>
+              <div class="mt-4 font-semibold text-black">Earth</div>
+            </div>
+
+            <div class="glass rounded-[28px] p-4">
+              <div class="color-box" style="background:#8B6BFF"></div>
+              <div class="mt-4 font-semibold">Dark</div>
+            </div>
+
+            <div class="glass rounded-[28px] p-4">
+              <div class="color-box" style="background:#FFF2A6"></div>
+              <div class="mt-4 font-semibold text-black">Light</div>
+            </div>
+
+          </div>
+
+        </div>
+
+        <!-- RARITY -->
+
+        <div>
+
+          <h3 class="text-3xl font-bold mb-8">
+            Rarity Colors
+          </h3>
+
+          <div class="grid grid-cols-2 md:grid-cols-5 gap-5">
+
+            <div class="glass rounded-[28px] p-4">
+              <div class="color-box" style="background:#DDE7F5"></div>
+              <div class="mt-4 font-semibold text-black">Common</div>
+            </div>
+
+            <div class="glass rounded-[28px] p-4">
+              <div class="color-box" style="background:#69B7FF"></div>
+              <div class="mt-4 font-semibold">Rare</div>
+            </div>
+
+            <div class="glass rounded-[28px] p-4">
+              <div class="color-box" style="background:#B07CFF"></div>
+              <div class="mt-4 font-semibold">Epic</div>
+            </div>
+
+            <div class="glass rounded-[28px] p-4">
+              <div class="color-box" style="background:#FFD978"></div>
+              <div class="mt-4 font-semibold text-black">Legendary</div>
+            </div>
+
+            <div class="glass rounded-[28px] p-4">
+              <div class="color-box" style="background:#FF9AF2"></div>
+              <div class="mt-4 font-semibold">Mythic</div>
+            </div>
+
+          </div>
+
+        </div>
+
+      </div>
+
+    </section>
+
+    <!-- SYSTEM STRUCTURE -->
+
+    <section class="mb-32">
+
+      <h2 class="section-title">
+        Game Systems Structure
+      </h2>
+
+      <div class="grid lg:grid-cols-2 gap-8">
+
+        <div class="glass rounded-[32px] p-8">
+
+          <h3 class="text-3xl font-bold mb-8">
+            Core Systems
+          </h3>
+
+          <div class="space-y-6">
+
+            <div class="soft-panel rounded-[24px] p-6 border border-white/10">
+              <h4 class="text-xl font-semibold mb-2">
+                Inventory System
+              </h4>
+              <p class="subtitle">
+                Left category sidebar + item grid + detail preview
+              </p>
+            </div>
+
+            <div class="soft-panel rounded-[24px] p-6 border border-white/10">
+              <h4 class="text-xl font-semibold mb-2">
+                Stage Selection
+              </h4>
+              <p class="subtitle">
+                Cinematic map preview + rewards + large start button
+              </p>
+            </div>
+
+            <div class="soft-panel rounded-[24px] p-6 border border-white/10">
+              <h4 class="text-xl font-semibold mb-2">
+                Battle Pass
+              </h4>
+              <p class="subtitle">
+                Horizontal reward progression + premium glow rewards
+              </p>
+            </div>
+
+            <div class="soft-panel rounded-[24px] p-6 border border-white/10">
+              <h4 class="text-xl font-semibold mb-2">
+                Character Awakening
+              </h4>
+              <p class="subtitle">
+                Evolution screen with magical energy animation
+              </p>
+            </div>
+
+            <div class="soft-panel rounded-[24px] p-6 border border-white/10">
+              <h4 class="text-xl font-semibold mb-2">
+                Trait System
+              </h4>
+              <p class="subtitle">
+                Rolling traits with rarity glow and floating effects
+              </p>
+            </div>
+
+          </div>
+
+        </div>
+
+        <div class="glass rounded-[32px] p-8">
+
+          <h3 class="text-3xl font-bold mb-8">
+            UX Direction
+          </h3>
+
+          <div class="space-y-6 subtitle text-lg">
+
+            <p>
+              ทุกระบบต้องใช้ visual language เดียวกันทั้งหมด
+            </p>
+
+            <div class="blue-divider"></div>
+
+            <ul class="space-y-4">
+
+              <li>✓ Deep Blue Background</li>
+              <li>✓ Soft White Typography</li>
+              <li>✓ Cyan Glow Hover</li>
+              <li>✓ Rounded Glass Panels</li>
+              <li>✓ Floating Animation</li>
+              <li>✓ Background Visibility</li>
+              <li>✓ Premium Fantasy Feeling</li>
+
+            </ul>
+
+          </div>
+
+        </div>
+
+      </div>
+
+    </section>
+
+    <!-- DO / DON'T -->
+
+    <section class="mb-32">
+
+      <h2 class="section-title">
+        Style Rules
+      </h2>
+
+      <div class="grid lg:grid-cols-2 gap-8">
+
+        <div class="glass danger rounded-[32px] p-8">
+
+          <h3 class="text-3xl font-bold mb-8 text-red-200">
+            DON'T
+          </h3>
+
+          <div class="space-y-5 subtitle">
+
+            <p>✗ ใช้สี neon cyber</p>
+            <p>✗ ใช้ panel ดำทึบ</p>
+            <p>✗ ใช้แดงสดเต็ม UI</p>
+            <p>✗ ใช้ animation เร็วเกินไป</p>
+            <p>✗ ใช้เหลี่ยมแข็ง</p>
+            <p>✗ ทำ UI หนาและอึดอัด</p>
+
+          </div>
+
+        </div>
+
+        <div class="glass good rounded-[32px] p-8">
+
+          <h3 class="text-3xl font-bold mb-8 text-cyan-100">
+            DO
+          </h3>
+
+          <div class="space-y-5 subtitle">
+
+            <p>✓ ใช้ layered blue gradients</p>
+            <p>✓ ใช้ blur transparency</p>
+            <p>✓ ให้โลกเกมมองเห็นได้ด้านหลัง</p>
+            <p>✓ ใช้ glow แบบ soft magical</p>
+            <p>✓ ใช้ rounded UI shape</p>
+            <p>✓ ใช้ motion แบบ calm floating</p>
+
+          </div>
+
+        </div>
+
+      </div>
+
+    </section>
+
+    <!-- FINAL -->
+
+    <section class="pb-24">
+
+      <div class="glass rounded-[40px] p-14 text-center glow">
+
+        <h2 class="text-5xl font-black mb-8">
+          Living Fantasy UI
+        </h2>
+
+        <p class="subtitle max-w-4xl mx-auto text-lg leading-9">
+          เป้าหมายของ UI นี้ไม่ใช่แค่ “สวย”
+          แต่ต้องทำให้ผู้เล่นรู้สึกว่าโลกแฟนตาซียังมีชีวิตอยู่ตลอดเวลา
+          แม้กำลังเปิดเมนูอยู่ก็ตาม
+          ทุก panel ต้องดูเหมือนพลังเวทมนตร์ที่ลอยอยู่บนโลกเกม
+          ไม่ใช่หน้าต่างธรรมดา
+        </p>
+
+      </div>
+
+    </section>
+
+  </main>
+
+</body>
+</html>
